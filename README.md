@@ -2,6 +2,8 @@
 
 Um livro e um curso interativo de teoria musical para guitarra, nível iniciante e intermédio. São 49 lições. Feito por André Camões.
 
+Abrir o curso no browser: https://acamoes.github.io/TeoriaMusical/
+
 ## Curso (`curso/`)
 
 - `curso-sem-internet.html`: o curso inteiro num só ficheiro. Descarrega-o e abre-o no browser.
