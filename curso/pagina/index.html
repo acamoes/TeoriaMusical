@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Curso de guitarra</title>
+<meta name="claude:search" content="Curso interativo de teoria musical para guitarristas, em português: 49 lições com braço interativo, tablaturas que tocam, exercícios de ouvido, acordes, escalas, harmonia, ritmo e composição, dicionário de acordes, acompanhamentos com banda, metrónomo e afinador.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="estilo.css"></head>
+<body><a class="salta" href="#pag" onclick="event.preventDefault();document.getElementById('pag').focus()">Saltar para o conteúdo</a>
+<header id="topo"><button type="button" id="bmenu" aria-label="Lições" aria-expanded="false" aria-controls="lado"></button><a class="marca" href="#inicio">Teoria musical</a><button type="button" id="bpesq" aria-label="Pesquisar no curso"><span>Pesquisar</span><kbd>/</kbd></button><button type="button" id="bsom">Som</button><claude-share></claude-share></header>
+<aside id="lado"><nav id="lista" aria-label="Lições e ferramentas"></nav></aside><div id="veu"></div>
+<main id="pag" tabindex="-1"></main>
+<dialog id="pesq" aria-label="Pesquisar"><input type="search" placeholder="Acorde, escala, banda, exercício" aria-label="Pesquisar" autocomplete="off"><ul></ul></dialog>
+<dialog id="som" aria-label="Som"><label>Guitarra <select></select></label><label>Volume <input type="range" min="0" max="100"></label><label class="ck"><input type="checkbox"> Sinal sonoro de certo e errado</label></dialog>
+<div id="aviso" role="status"></div><div id="carrega" aria-hidden="true">A carregar o som</div>
+<script src="licoes.js"></script><script src="exercicios-dados.js"></script><script src="som.js"></script><script src="desenho.js"></script><script src="exercicios.js"></script><script src="app.js"></script><script src="ferramentas.js"></script></body></html>

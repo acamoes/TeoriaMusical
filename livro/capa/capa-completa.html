@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Capa completa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=block">
+<style>body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}svg{display:block}.g{font-family:Gloock,serif}.s{font-family:'Instrument Sans',sans-serif;font-weight:500}</style></head><body><script>
+// Contracapa + lombada + frente, A4, com 3 mm de sangria a toda a volta
+const TITLE=['Teoria','Musical'],END='para Guitarristas',SPINE=8,B=3; // SPINE em mm: acertar com o número final de páginas e o papel
+const HEAD=['Isto é um C.','Já o podes tocar.'],BLURB=['48 lições em 8 módulos, das notas no braço à composição.','Cada lição cabe em duas páginas abertas: as shapes','à esquerda, o que tocar à direita.'];
+const R='#c8371f',T='#ecae22',Q='#1f5d8f',K='#1c1413',W='#f8e7d6',TW=420+SPINE+2*B,TH=297+2*B,FX=B+210+SPINE;
+document.head.insertAdjacentHTML('beforeend',`<style>@page{size:${TW}mm ${TH}mm;margin:0}svg{width:${TW}mm;height:${TH}mm}</style>`);
+const lines=(a,x,y,dy,size,c,cls)=>a.map((l,i)=>`<text class="${cls}" x="${x}" y="${y+i*dy}" font-size="${size}" fill="${c}">${l}</text>`).join('');
+// frente
+const cx=122,cy=215;let f=`<rect y="-3" width="213" height="303" fill="${R}"/>`;
+for(const[r,c]of[[104,W],[101,T],[86,W],[83,Q],[68,W],[65,K]])f+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`;
+for(let i=0;i<6;i++){const y=cy+30-i*12,w=1.9-i*.2;if(i===3)continue;f+=`<path d="M0 ${y+w*.9}H213" stroke="#000" opacity=".22" stroke-width="${w}"/><path d="M0 ${y}H213" stroke="${i<3?'#e6cfa6':'#fff'}" stroke-width="${w}"/>`}
+for(let k=-5;k<=5;k++)f+=`<path d="M-30 ${cy-6}Q${cx-10} ${cy-6+k*3.7} 250 ${cy-6}" fill="none" stroke="#fff" stroke-width="${Math.abs(k)===5?.8:.35}" opacity="${Math.abs(k)===5?1:.6}"/>`;
+f+=lines(TITLE,13,41,36,41,'#fff','g')+`<text class="g" x="13.5" y="97" font-size="19" fill="#fff">${END}</text>`;
+// contracapa: o C aberto
+const X=i=>27+i*31,N=122,F=61;let b='';
+for(let n=1;n<3;n++)b+=`<path d="M27 ${N+n*F}H182" stroke="${W}" stroke-width="1.1" opacity=".55"/>`;
+for(let i=0;i<6;i++)b+=`<path d="M${X(i)} ${N}V301" stroke="${W}" stroke-width="${2.1-i*.26}"/>`;
+b+=`<rect x="25.5" y="${N-5}" width="158" height="6" rx="1" fill="${W}"/><path d="M${X(0)-5} 100l10 10m0-10l-10 10" stroke="${W}" stroke-width="2"/><circle cx="${X(3)}" cy="105" r="5.6" fill="none" stroke="${W}" stroke-width="2.4"/><circle cx="${X(5)}" cy="105" r="5.6" fill="none" stroke="${T}" stroke-width="2.4"/>`;
+const sq=(x,y,n)=>`<rect x="${x-23}" y="${y-23}" width="46" height="46" rx="6" fill="${R}"/><text class="g" x="${x}" y="${y+9}" text-anchor="middle" font-size="25" fill="#fff">${n}</text>`;
+b+=sq(X(4),N+F*.5+1,1)+`<circle cx="${X(2)}" cy="${N+F*1.5}" r="25" fill="${T}"/><text class="g" x="${X(2)}" y="${N+F*1.5+9}" text-anchor="middle" font-size="25" fill="${K}">2</text>`+sq(X(1),N+F*2.36,3);
+b+=lines(HEAD,24.5,33,17,17.5,W,'g')+lines(BLURB,25.5,66,7.2,5.3,W,'s');
+// lombada
+const sx=B+210+SPINE/2,p=`<g transform="translate(${sx},${B}) rotate(90)"><text class="g" x="16" y="1.75" font-size="5.4" fill="${W}">${TITLE.join(' ')} ${END}</text></g><rect x="${sx-2}" y="${B+268}" width="4" height="4" rx=".5" fill="${R}"/><circle cx="${sx}" cy="${B+276.5}" r="2.15" fill="${T}"/><circle cx="${sx}" cy="${B+283}" r="2" fill="none" stroke="${W}" stroke-width=".6"/>`;
+document.body.innerHTML=`<svg viewBox="0 0 ${TW} ${TH}"><defs><clipPath id="c"><rect y="-3" width="213" height="303"/></clipPath></defs><rect width="${TW}" height="${TH}" fill="${Q}"/><g transform="translate(${B},${B})">${b}</g>${p}<g transform="translate(${FX},${B})" clip-path="url(#c)">${f}</g></svg>`;
+</script></body></html>

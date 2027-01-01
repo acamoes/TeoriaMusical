@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Capas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=block">
+<style>@page{size:210mm 297mm;margin:0}@page all{size:420mm 297mm;margin:0}*{box-sizing:border-box}body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.all{page:all;width:420mm;height:297mm;background:#e9e4e1;padding:34mm 20mm 0;display:grid;grid-template-columns:repeat(3,116mm);justify-content:space-between;align-content:start;font:12pt/1.4 'Instrument Sans',sans-serif;color:#1c1413}
+.all svg{width:116mm;height:164mm;display:block;box-shadow:0 2mm 5mm #0004}.all h2{font:400 22pt/1 Gloock,serif;margin:8mm 0 2mm}.all p{margin:0}.all .t{grid-column:1/-1;margin-top:10mm;font-size:10.5pt;color:#5f5250}
+.one{width:210mm;height:297mm;break-before:page;overflow:hidden}.one svg{width:210mm;height:297mm;display:block}
+.g{font-family:Gloock,serif}.s{font-family:'Instrument Sans',sans-serif;font-weight:500}</style></head><body><script>
+// Muda só aqui para trocar o título em todas as capas
+const TITLE=['Teoria','no braço'],WORDS=['Teoria','no','braço'],SUB=['Teoria musical para guitarra','em 48 lições'];
+const R='#c8371f',T='#ecae22',Q='#1f5d8f',K='#1c1413',W='#f8e7d6';
+const wrap=s=>`<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+const head=(c,y=50)=>TITLE.map((l,i)=>`<text class="g" x="13" y="${y+i*31}" font-size="37" letter-spacing="-.4" fill="${c}">${l}</text>`).join('');
+const sub=(c,x,y,a='start')=>SUB.map((l,i)=>`<text class="s" x="${x}" y="${y+i*7}" font-size="5.6" fill="${c}" text-anchor="${a}">${l}</text>`).join('');
+// 1. A boca: roseta e cordas, com uma corda a vibrar
+const boca=()=>{const cx=122,cy=209;let s=`<defs><clipPath id="pg"><rect width="210" height="297"/></clipPath></defs><g clip-path="url(#pg)"><rect width="210" height="297" fill="${R}"/>`;
+ for(const[r,c]of[[104,W],[101,T],[86,W],[83,Q],[68,W],[65,K]])s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`;
+ for(let i=0;i<6;i++){const y=cy+30-i*12,w=1.9-i*.24;if(i===3)continue;s+=`<path d="M0 ${y+w*.9}H210" stroke="#000" opacity=".22" stroke-width="${w}"/><path d="M0 ${y}H210" stroke="${i<3?'#e6cfa6':'#fff'}" stroke-width="${w}"/>`}
+ const y=cy-6;for(let k=-5;k<=5;k++)s+=`<path d="M-30 ${y}Q${cx-10} ${y+k*3.7} 250 ${y}" fill="none" stroke="#fff" stroke-width="${Math.abs(k)===5?.8:.35}" opacity="${Math.abs(k)===5?1:.6}"/>`;
+ return s+'</g>'+head('#fff',57)+sub('#fff',14,16)};
+// 2. O acorde: um C aberto, gigante e tocável
+const acorde=()=>{const X=i=>27+i*31,N=122,F=61;let s=`<rect width="210" height="297" fill="${Q}"/>`;
+ for(let n=1;n<3;n++)s+=`<path d="M27 ${N+n*F}H182" stroke="${W}" stroke-width="1.1" opacity=".55"/>`;
+ for(let i=0;i<6;i++)s+=`<path d="M${X(i)} ${N}V300" stroke="${W}" stroke-width="${2.1-i*.26}"/>`;
+ s+=`<rect x="25.5" y="${N-5}" width="158" height="6" rx="1" fill="${W}"/>`;
+ s+=`<path d="M${X(0)-5} 100l10 10m0-10l-10 10" stroke="${W}" stroke-width="2"/><circle cx="${X(3)}" cy="105" r="5.6" fill="none" stroke="${W}" stroke-width="2.4"/><circle cx="${X(5)}" cy="105" r="5.6" fill="none" stroke="${T}" stroke-width="2.4"/>`;
+ const sq=(x,y)=>`<rect x="${x-23}" y="${y-23}" width="46" height="46" rx="6" fill="${R}"/>`;
+ s+=sq(X(4),N+F*.5+1)+`<circle cx="${X(2)}" cy="${N+F*1.5}" r="25" fill="${T}"/>`+sq(X(1),N+F*2.36);
+ return s+head(W,55)+sub(W,14,14)};
+// 3. O embutido: o título em madrepérola na madeira
+const embutido=()=>{let s=`<defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#3d1d13"/><stop offset=".45" stop-color="#643424"/><stop offset="1" stop-color="#3a1b12"/></linearGradient><linearGradient id="mp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#d5e3df"/><stop offset=".5" stop-color="#fbeadf"/><stop offset=".72" stop-color="#cfd9e2"/><stop offset="1" stop-color="#fff6e8"/></linearGradient><linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77706b"/><stop offset=".4" stop-color="#fffaf3"/><stop offset="1" stop-color="#6a635e"/></linearGradient></defs><rect width="210" height="297" fill="url(#wd)"/>`;
+ for(let i=0;i<120;i++){const x=i*1.77+Math.sin(i*5)*.8,a=Math.sin(i*2.3)*2.4;s+=`<path d="M${x} 0C${x+a} 90 ${x-a} 180 ${x+a*.5} 297" fill="none" stroke="${i%4?'#23100a':'#91593f'}" stroke-width="${.15+(i%5)*.11}" opacity=".4"/>`}
+ const f=[12,113,203,283];for(const y of f)s+=`<rect y="${y+1}" width="210" height="3.4" fill="#000" opacity=".4"/><rect y="${y-1.4}" width="210" height="2.8" fill="url(#fw)"/>`;
+ WORDS.forEach((w,i)=>{const y=(f[i]+f[i+1])/2+[18,13,14][i];s+=`<text class="g" x="105.5" y="${y+.8}" text-anchor="middle" font-size="63" letter-spacing="-.8" fill="#150906" opacity=".7">${w}</text><text class="g" x="105" y="${y}" text-anchor="middle" font-size="63" letter-spacing="-.8" fill="url(#mp)">${w}</text>`});
+ s+=`<rect x="23" y="150" width="17" height="17" rx="2.4" fill="${R}"/><circle cx="161" cy="158.5" r="8.8" fill="${T}"/><circle cx="184" cy="158.5" r="8.8" fill="${Q}"/>`;
+ for(let i=0;i<6;i++){const x=16+i*35.6,w=1.5-i*.2;s+=`<path d="M${x+w} 0V297" stroke="#000" opacity=".35" stroke-width="${w}"/><path d="M${x} 0V297" stroke="${i<3?'#cfae7c':'#e4e0da'}" stroke-width="${w}" opacity=".95"/>`}
+ return s+`<rect y="284.6" width="210" height="12.4" fill="#1d110e"/><text class="s" x="105" y="292.8" text-anchor="middle" font-size="5" fill="${W}">${SUB.join(', ')}</text>`};
+const A=[['1. A boca','Roseta e cordas, com uma corda a vibrar. Mostra uma guitarra à primeira vista.',boca()],['2. O acorde','Um C aberto gigante. É a única capa que se pode tocar.',acorde()],['3. O embutido','O título em madrepérola, embutido na madeira do braço.',embutido()]];
+document.body.innerHTML=`<div class="all">${A.map(a=>`<div>${wrap(a[2])}<h2>${a[0]}</h2><p>${a[1]}</p></div>`).join('')}<p class="t">Título provisório: “${TITLE.join(' ')}”</p></div>`+A.map(a=>`<div class="one">${wrap(a[2])}</div>`).join('');
+</script></body></html>

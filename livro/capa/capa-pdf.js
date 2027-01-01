@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const n of['capa-a4','capa-final']){const p=await b.newPage();await p.goto('file:///tmp/w/capa/'+n+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.pdf({path:'/tmp/w/capa/'+n+'.pdf',preferCSSPageSize:true,printBackground:true})}await b.close()})()

@@ -1,0 +1,67 @@
+/* Estilo comum a todo o livro. Cada folha é uma página A4 ao alto. */
+@page{size:210mm 297mm;margin:0}
+:root{--r:#ee5a1f;--t:#f6c21c;--q:#1f5d8f;--ink:#12100f;--soft:#5f5250;--line:#c9bdb9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:#fff;font-size:11pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pag{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}.pag:last-of-type{break-after:auto}
+.abs{position:absolute}
+h1,h2,h3,p{margin:0}p+p{margin-top:3mm}ol{margin:1.5mm 0 0;padding-left:5mm}li{margin:1.2mm 0}
+.dg{text-align:left}.dg svg{display:block;width:100%}
+.dg b{display:block;line-height:1}.dg span{display:block;font-size:11.5pt;color:var(--soft);margin-top:.8mm}
+svg{overflow:visible}.key{display:flex;gap:6mm;font-size:9.5pt;align-items:center}.key span{display:flex;gap:1.8mm;align-items:center}.key svg{width:5mm;height:5mm}
+.side{position:absolute;top:150mm;width:5mm;display:grid;gap:1.5mm}.side i{font-style:normal;font:400 11pt Anton,sans-serif;height:14mm;display:grid;place-items:center;background:#ece5e3;color:#7b6d6a}
+.side i.on{background:var(--ink);color:#fff}.impar .side{right:7mm}.par .side{left:7mm}
+.small{font-size:11.5pt;color:var(--soft)}
+@media screen{body{background:#8a7f7c}.pag{background:#fff;margin:0 auto 6mm}}
+/* Uma só voz: Anton nos títulos e nomes de acordes, Instrument Sans no resto */
+body,svg text{font-family:'Instrument Sans',sans-serif}h1,h2,.dg b,.no,.gl,svg text.k,svg text.gl{font-family:Anton,serif;font-weight:400}
+.sl,svg .sl{font-family:'Instrument Sans',sans-serif;font-style:normal;font-weight:500;margin:0 .03em}
+.sh,svg .sh,.pr i .sh,.barras i .sh{font-family:'Noto Music',serif;font-style:normal;font-weight:400;font-size:1.25em}i.sh,.pr i .sh{line-height:0;position:relative;top:-.1em}.pr i .sh{padding:0;display:inline;background:none;flex:none}.small+.small{margin-top:0}
+/* Títulos como na capa: Anton em maiúsculas */
+h1,h2{text-transform:uppercase}h1,h2,.dg b,.no{letter-spacing:0}.sl,svg .sl{font-family:Anton,sans-serif;font-weight:400}
+/* Página de lição: margem de 20 mm do lado da lombada e 17 mm do lado de fora */
+.top{position:absolute;left:0;top:0;width:210mm;height:144mm;background:#12100f;color:#f8efe9}.top svg{position:absolute;inset:0;width:210mm;height:144mm}
+/* nada chega à borda da folha: as impressoras de casa não imprimem os últimos 4 a 5 mm */
+.top{clip-path:inset(7mm 7mm 0 7mm)}
+h1{position:absolute;left:17mm;top:15mm;font-size:39pt;line-height:1;white-space:nowrap}.no{position:absolute;right:17mm;top:15mm;font-size:39pt;line-height:1}.impar h1,.impar .lead{left:20mm!important}.lead{position:absolute;left:17mm;top:33mm;width:160mm;font-size:13.5pt;line-height:1.42}
+.col{position:absolute;top:25mm;bottom:19mm;display:flex;flex-direction:column;gap:11mm}.abre .col{top:154mm}.impar .col{left:20mm;right:17mm}.par .col{left:17mm;right:20mm}
+.corrido{position:absolute;left:17mm;right:17mm;top:9mm;height:9mm;border-bottom:.5mm solid var(--ink);display:flex;justify-content:space-between;align-items:center;font:400 13pt/1 Anton,sans-serif;text-transform:uppercase}
+.pe{position:absolute;left:17mm;right:17mm;bottom:7.5mm;display:flex;justify-content:space-between;align-items:baseline;font-size:11pt;color:var(--soft)}.par .pe{flex-direction:row-reverse}.pe b{font:400 12pt/1 Anton,sans-serif;color:var(--ink)}
+p,li{font-size:12.8pt;line-height:1.52;text-wrap:pretty}h2{font-size:23pt;line-height:1.1;margin-bottom:3.5mm}h3{font:400 15pt/1.1 Anton,sans-serif;margin-bottom:2.5mm}.cor{text-transform:none}
+.bloco>*+[data-tab],.bloco>*+[data-escada],.bloco>*+[data-regua],.bloco>*+.g3,.bloco>*+.cx,.bloco>*+table,.bloco>*+.pr,.bloco>*+.key,.bloco>*+.zonas{margin-top:6mm}.bloco>div+p{margin-top:5mm}ol,ul{margin:0;padding-left:5.5mm}li+li{margin-top:2mm}
+.g3{display:grid;grid-template-columns:repeat(3,42mm);justify-content:space-between;gap:9mm 0}.dg b{font-size:21pt}.dg .dia{margin-top:3.5mm}.dg span{font-size:11.5pt;margin-top:1.2mm}
+.cx{display:grid;gap:9mm 12mm}.cx svg,.regua,.tab{display:block;width:100%}[data-tab]+[data-tab],[data-escada]+[data-escada]{margin-top:6mm}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12mm}.nota{background:#f5eee8;padding:6mm 7mm}.nota h2{font-size:17pt}.zonas p{font-size:12pt}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:2.6mm 1mm;border-bottom:.2mm solid var(--line);font-size:12.2pt}th{font:400 14pt/1 Anton,sans-serif}td:first-child{font-weight:700}td:first-child,th:first-child{padding-left:0}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.pr i{font-style:normal;padding:2.6mm 0;text-align:center;font:400 17pt/1.1 Anton,sans-serif}.pr i small{display:block;font:500 12pt/1.4 'Instrument Sans',sans-serif}
+.zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.zonas>div{padding:5mm}.zonas h2{font-size:16pt;margin-bottom:1mm}.zonas b{font:400 21pt/1.1 Anton,sans-serif;display:block;margin:2.5mm 0}
+.fT{background:var(--ink);color:#fff}.fS{background:#e6d9cd}.fD{box-shadow:inset 0 0 0 .5mm var(--ink)}
+.abre .col{gap:10mm}.key span{font-size:12pt}.impar .corrido{left:20mm}.par .corrido{right:20mm}.impar .pe{padding-left:3mm}.par .pe{padding-right:3mm}
+.bloco>table+p{margin-top:5mm}
+[data-escada]+[data-escada]{margin-top:9mm}.bloco>div.cx{margin-top:6mm}
+/* número da casa inicial longe dos separadores */
+.par .g3:has(>:nth-child(3n+1) [data-st]:not([data-st="1"])){padding-left:6mm}
+/* caixa "Sabias que?" e "Numa canção" */
+.extra{display:grid;grid-template-columns:13mm 1fr;gap:5mm;padding:5mm 6mm;box-shadow:inset 0 0 0 .5mm var(--ink)}.extra>i{width:13mm;height:13mm;border-radius:1.5mm;background:var(--r);color:var(--ink);display:grid;place-items:center;font:400 24pt/1 Anton,sans-serif}.extra>i svg{width:7.5mm;height:7.5mm}.extra h2{font-size:17pt;margin-bottom:2mm}.extra p{font-size:12pt;line-height:1.48}.extra table{margin-top:1mm}.extra td{border:0;padding:.8mm 3mm .8mm 0;font-size:12pt;white-space:nowrap}
+
+/* fim da lição: já sei e notas */
+.sei{border-top:.4mm solid var(--ink);padding-top:3.5mm;margin-top:auto}.sei span{display:flex;align-items:center;gap:3mm;font:400 14pt/1 Anton,sans-serif}.sei i{width:6mm;height:6mm;box-shadow:inset 0 0 0 .6mm var(--ink)}.sei b{display:block;font:500 11.5pt/1 'Instrument Sans',sans-serif;color:var(--soft);margin-top:5mm}.sei u{display:block;height:9mm;border-bottom:.25mm solid var(--line)}
+.sei:has(.resp){display:grid;grid-template-columns:44mm 1fr;align-items:start}.sei:has(.resp)>b,.sei:has(.resp)>u{grid-column:1/-1}.sei .resp{font-size:11.5pt;line-height:1.4;margin:0;color:var(--soft)}.sei .resp b{display:inline;font:inherit;font-weight:700;margin:0}.sei .resp .sh{width:auto;height:auto;box-shadow:none}
+/* quadros livres: n colunas */
+.pr.c2{grid-template-columns:repeat(2,1fr)}.pr.c3{grid-template-columns:repeat(3,1fr)}.pr.c5{grid-template-columns:repeat(5,1fr)}.pr.c6{grid-template-columns:repeat(6,1fr)}.pr.c7{grid-template-columns:repeat(7,1fr)}.pr.c8{grid-template-columns:repeat(8,1fr)}.fN{background:#f5eee8}.fR{background:var(--r);color:var(--ink)}
+.bloco>*+[data-ritmo],.bloco>*+[data-circulo]{margin-top:6mm}[data-ritmo]+[data-ritmo]{margin-top:6mm}.bloco>.pr+h3,.bloco>div+h3{margin-top:7mm}.bloco>p+h3{margin-top:6mm}
+.barras{display:flex;gap:2mm;align-items:flex-end;height:52mm;margin-top:6mm}.barras i{flex:1;font-style:normal;display:flex;align-items:flex-end;justify-content:center;font:400 13pt/1 Anton,sans-serif;padding-bottom:2.5mm}
+.col{gap:8.5mm}.abre .col{gap:9mm}.pag:last-of-type .col{gap:6mm}
+.solto{margin-left:1.5mm}
+.ficha td{height:14mm;vertical-align:bottom;padding-left:0}.ficha td:first-child{width:46mm}
+/* páginas sem lição: rosto, índice e consulta */
+.rosto{background:#fff;color:var(--ink)}.rosto .t{position:absolute;left:20mm;top:96mm;font:400 44pt/1.08 Anton,sans-serif;text-transform:uppercase}.rosto .t em{font-style:normal;color:var(--r)}.rosto .u{position:absolute;left:20mm;top:170mm;width:120mm;border-top:.4mm solid var(--ink);padding-top:4mm;font-size:12.5pt}.rosto .a{position:absolute;left:20mm;bottom:24mm;font:400 17pt/1.2 Anton,sans-serif}
+.ind{display:grid;grid-template-columns:1fr 1fr;gap:8mm 12mm}.ind h3{font-size:16pt;margin-bottom:2mm;padding-bottom:1.5mm;border-bottom:.5mm solid var(--ink)}.ind h3 em{font-style:normal;color:var(--r);margin-right:2mm}.ind p{display:grid;grid-template-columns:8mm 1fr auto;font-size:12.2pt;line-height:1.3;margin:0;padding:.75mm 0;border-bottom:.2mm solid var(--line)}.ind p b{font-weight:700}
+.g4{display:grid;grid-template-columns:repeat(4,33mm);justify-content:space-between;gap:7mm 0}.g4 .dg b{font-size:17pt}.g4 .dg span{display:none}.g4 .dg .dia{margin-top:2.5mm}.comp td,.comp th{padding:1.75mm .5mm}.simb{display:grid;grid-template-columns:44mm 1fr;gap:4mm 7mm;align-items:center}.simb p{font-size:12.2pt;line-height:1.42;margin:0}
+
+/* Treina e Ouve: a parte de tocar distingue-se da explicação */
+.faz h2{display:table;font-size:19pt;line-height:1;padding:1.6mm 3.5mm 1.8mm;margin-bottom:3.5mm}.treina h2{background:var(--r);color:var(--ink)}.ouve h2{background:var(--ink);color:#fff}
+.extra>i svg path{stroke:var(--ink)}.extra>i svg circle{fill:var(--ink)}
+
+/* lição 32: sete caixas de uma oitava, duas por linha */
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:7mm 10mm;margin-top:6mm}.modos svg{display:block;width:100%;overflow:hidden}.modos h3{margin:0}.modos .cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2mm;font-size:12pt}.modos p{margin:.5mm 0 0;line-height:1.35;font-size:12pt}.modos .nota{padding:5mm 6mm;align-self:center}.modos .nota p{margin:0}
